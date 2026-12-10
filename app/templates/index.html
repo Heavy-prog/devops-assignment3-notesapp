@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes App - DevOps Assignment 3</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; background: #f7f7f9; color: #222; }
+    h1 { margin-bottom: 0.25rem; }
+    .sub { color: #666; margin-top: 0; }
+    form { margin: 20px 0; display: flex; gap: 8px; }
+    input[type="text"] { flex: 1; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 10px 18px; font-size: 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; border: 1px solid #e5e7eb; padding: 12px 14px; margin-bottom: 8px; border-radius: 4px; }
+    .empty { color: #777; font-style: italic; }
+    .meta { color: #888; font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Notes App</h1>
+  <p class="sub">Simple Flask + MySQL app for CI/CD pipeline demonstration.</p>
+
+  <form action="/add" method="post">
+    <input id="note-input" type="text" name="content" placeholder="Write a note..." required>
+    <button id="add-btn" type="submit">Add Note</button>
+  </form>
+
+  <h2>Saved Notes</h2>
+  {% if notes %}
+  <ul id="notes-list">
+    {% for note in notes %}
+    <li class="note-item">
+      <div class="note-content">{{ note.content }}</div>
+      <div class="meta">#{{ note.id }} &middot; {{ note.created_at }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p id="empty-state" class="empty">No notes yet. Add your first note above.</p>
+  {% endif %}
+</body>
+</html>
